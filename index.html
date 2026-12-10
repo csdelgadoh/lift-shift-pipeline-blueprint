@@ -22,7 +22,7 @@
 <h2>Purpose</h2>
 <p>Move the applications to the new zero trust environment: lift, tweak, shift. Improve them later.
 The team clones this repo. Each person works on their own app, and we improve the pipeline together with PRs.</p>
-<p class="note">All stages are here; we build them one at a time. Vulnerabilities come from Sightline. Monitoring uses an SRE agent.</p>
+<p class="note">All stages are here; we build them one at a time. Vulnerabilities come from Sightline, the <a href="https://github.com/bcgov/csbc-remediator-scanner">CSBC Remediator Scanner</a>: it scans each app, confirms the findings and guides the fix with human review. Monitoring uses an SRE agent.</p>
 
 <h2>Diagram</h2>
 <iframe srcdoc="&lt;!DOCTYPE html&gt;
@@ -5415,15 +5415,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;text data-detail=&quot;context&quot; x=&quot;595&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;works as before&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;7 Remediate&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 7 Remediate, fix findings, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;fix findings&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;7 Remediate · fix findings · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;7 Remediate&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 7 Remediate, guided fix, human review, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;guided fix, human review&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
+          &lt;title&gt;7 Remediate · guided fix, human review · SHIFT AND RUN&lt;/title&gt;
           &lt;rect x=&quot;280&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
           &lt;rect x=&quot;280&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(286 426) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
           &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;355&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;7 Remediate&lt;/text&gt;
-        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;fix findings&lt;/text&gt;
+        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;guided fix, human review&lt;/text&gt;
         &lt;/g&gt;
 
         &lt;g id=&quot;node-monitor&quot; data-node-id=&quot;monitor&quot; data-node-label=&quot;8 Monitor&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 8 Monitor, SRE agent, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;SRE agent&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
@@ -5449,15 +5449,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;text data-detail=&quot;context&quot; x=&quot;595&quot; y=&quot;664&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;last working state&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-sightline&quot; data-node-id=&quot;sightline&quot; data-node-label=&quot;Sightline&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus Sightline, vulnerability findings, Architecture component&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;cloud&quot; data-node-sublabel=&quot;vulnerability findings&quot; data-node-context=&quot;Architecture component&quot;&gt;
-          &lt;title&gt;Sightline · vulnerability findings · Architecture component&lt;/title&gt;
+        &lt;g id=&quot;node-sightline&quot; data-node-id=&quot;sightline&quot; data-node-label=&quot;Sightline&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus Sightline, confirmed findings, Architecture component&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;cloud&quot; data-node-sublabel=&quot;confirmed findings&quot; data-node-context=&quot;Architecture component&quot;&gt;
+          &lt;title&gt;Sightline · confirmed findings · Architecture component&lt;/title&gt;
           &lt;rect x=&quot;280&quot; y=&quot;820&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
           &lt;rect x=&quot;280&quot; y=&quot;820&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-cloud&quot; data-animate=&quot;node&quot; style=&quot;--step:7&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;cloud&quot; class=&quot;semantic-sigil s-cloud&quot; transform=&quot;translate(286 826) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z&quot;/&gt;
           &lt;/g&gt;
           &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;355&quot; y=&quot;848&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;Sightline&lt;/text&gt;
-        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;864&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;vulnerability findings&lt;/text&gt;
+        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;864&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;confirmed findings&lt;/text&gt;
         &lt;/g&gt;
 
         &lt;!-- Connection labels --&gt;
@@ -14907,7 +14907,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <li><b>Approve:</b> did a person say yes?</li>
   <li><b>Shift:</b> is it deployed?</li>
   <li><b>Verify:</b> does it work the same as before? If not, roll back.</li>
-  <li><b>Remediate:</b> are the Sightline findings fixed?</li>
+  <li><b>Remediate:</b> are the confirmed Sightline findings fixed, with human review?</li>
   <li><b>Monitor:</b> is the SRE agent watching it?</li>
 </ol>
 
