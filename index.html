@@ -17,10 +17,11 @@
 <body>
 
 <h1>Lift, Tweak, Shift Pipeline Blueprint</h1>
-<p><b>Owner:</b> Claudio Delgado &middot; <b>Status:</b> draft for review &middot; <b>Date:</b> 2026-12-09</p>
+<p><b>Owner:</b> Claudio Delgado &middot; <b>Status:</b> draft for review &middot; <b>Date:</b> 2026-12-10</p>
 
 <h2>Purpose</h2>
-<p>Move the applications to the new zero trust environment: lift, tweak, shift. Improve them later.
+<p><b>This is the blueprint.</b> It is the shared starting point for the team, and we share everything: the pipeline, the stages and every improvement.</p>
+<p>Move the applications to the new zero trust environment: lift, tweak, shift. Lift and shift with only the minimum changes the app needs to run. The tweak is the Remediate stage.
 The team clones this repo. Each person works on their own app, and we improve the pipeline together with PRs.</p>
 <p class="note">All stages are here; we build them one at a time. Vulnerabilities come from Sightline, the <a href="https://github.com/bcgov/csbc-remediator-scanner">CSBC Remediator Scanner</a>: it scans each app, confirms the findings and guides the fix with human review. Monitoring uses an SRE agent.</p>
 
@@ -5305,51 +5306,47 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;rect width=&quot;100%&quot; height=&quot;100%&quot; fill=&quot;url(#grid)&quot; /&gt;
 
         &lt;!-- Boundaries (behind everything) --&gt;
-        &lt;rect data-graph-role=&quot;structural-frame&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-id=&quot;0&quot; data-composition-frame-label=&quot;LIFT AND TWEAK&quot; x=&quot;10&quot; y=&quot;170&quot; width=&quot;930&quot; height=&quot;110&quot; rx=&quot;12&quot; class=&quot;c-region&quot; stroke-width=&quot;1&quot;/&gt;
+        &lt;rect data-graph-role=&quot;structural-frame&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-id=&quot;0&quot; data-composition-frame-label=&quot;LIFT&quot; x=&quot;10&quot; y=&quot;170&quot; width=&quot;930&quot; height=&quot;110&quot; rx=&quot;12&quot; class=&quot;c-region&quot; stroke-width=&quot;1&quot;/&gt;
 
-        &lt;rect data-graph-role=&quot;structural-frame&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-id=&quot;1&quot; data-composition-frame-label=&quot;SHIFT AND RUN&quot; x=&quot;10&quot; y=&quot;390&quot; width=&quot;930&quot; height=&quot;310&quot; rx=&quot;12&quot; class=&quot;c-region&quot; stroke-width=&quot;1&quot;/&gt;
+        &lt;rect data-graph-role=&quot;structural-frame&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-id=&quot;1&quot; data-composition-frame-label=&quot;SHIFT AND TWEAK&quot; x=&quot;10&quot; y=&quot;390&quot; width=&quot;930&quot; height=&quot;310&quot; rx=&quot;12&quot; class=&quot;c-region&quot; stroke-width=&quot;1&quot;/&gt;
 
         &lt;!-- Connection paths (before components for correct z-order) --&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:0&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 190 230 L 280 230&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;discover&quot; data-edge-to=&quot;lift&quot; data-edge-key=&quot;0&quot; data-edge-id=&quot;c1&quot; data-composition-points=&quot;190,230;280,230&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 190 230 L 280 230&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:0&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 190 230 L 400 230&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;discover&quot; data-edge-to=&quot;lift&quot; data-edge-key=&quot;0&quot; data-edge-id=&quot;c1&quot; data-composition-points=&quot;190,230;400,230&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 190 230 L 400 230&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:0&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:1&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 430 230 L 520 230&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;lift&quot; data-edge-to=&quot;tweak&quot; data-edge-key=&quot;1&quot; data-edge-id=&quot;c2&quot; data-composition-points=&quot;430,230;520,230&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 430 230 L 520 230&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:1&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 550 230 L 760 230&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;lift&quot; data-edge-to=&quot;approve&quot; data-edge-label=&quot;tests pass&quot; data-edge-key=&quot;1&quot; data-edge-id=&quot;c2&quot; data-composition-points=&quot;550,230;760,230&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 550 230 L 760 230&quot; class=&quot;a-emphasis&quot; data-animate=&quot;edge&quot; style=&quot;--step:1&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#arrowhead-emphasis)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:2&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 670 230 L 760 230&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;tweak&quot; data-edge-to=&quot;approve&quot; data-edge-label=&quot;tests pass&quot; data-edge-key=&quot;2&quot; data-edge-id=&quot;c3&quot; data-composition-points=&quot;670,230;760,230&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 670 230 L 760 230&quot; class=&quot;a-emphasis&quot; data-animate=&quot;edge&quot; style=&quot;--step:2&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#arrowhead-emphasis)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 835 260 L 835 420&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;approve&quot; data-edge-to=&quot;shift&quot; data-edge-label=&quot;approved&quot; data-edge-key=&quot;2&quot; data-edge-id=&quot;c4&quot; data-composition-points=&quot;835,260;835,420&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 835 260 L 835 420&quot; class=&quot;a-security&quot; data-animate=&quot;edge&quot; style=&quot;--step:2&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead-security)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:3&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 835 260 L 835 420&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;approve&quot; data-edge-to=&quot;shift&quot; data-edge-label=&quot;approved&quot; data-edge-key=&quot;3&quot; data-edge-id=&quot;c4&quot; data-composition-points=&quot;835,260;835,420&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 835 260 L 835 420&quot; class=&quot;a-security&quot; data-animate=&quot;edge&quot; style=&quot;--step:3&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead-security)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 760 450 L 670 450&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;shift&quot; data-edge-to=&quot;verify&quot; data-edge-key=&quot;3&quot; data-edge-id=&quot;c5&quot; data-composition-points=&quot;760,450;670,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 760 450 L 670 450&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:3&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:4&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 760 450 L 670 450&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;shift&quot; data-edge-to=&quot;verify&quot; data-edge-key=&quot;4&quot; data-edge-id=&quot;c5&quot; data-composition-points=&quot;760,450;670,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 760 450 L 670 450&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:4&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 520 450 L 430 450&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;verify&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;all checks pass&quot; data-edge-key=&quot;4&quot; data-edge-id=&quot;c6&quot; data-composition-points=&quot;520,450;430,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 520 450 L 430 450&quot; class=&quot;a-emphasis&quot; data-animate=&quot;edge&quot; style=&quot;--step:4&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#arrowhead-emphasis)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:5&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 520 450 L 430 450&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;verify&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;all checks pass&quot; data-edge-key=&quot;5&quot; data-edge-id=&quot;c6&quot; data-composition-points=&quot;520,450;430,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 520 450 L 430 450&quot; class=&quot;a-emphasis&quot; data-animate=&quot;edge&quot; style=&quot;--step:5&quot; stroke-width=&quot;1.8&quot; marker-end=&quot;url(#arrowhead-emphasis)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 595 480 L 595 620&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;verify&quot; data-edge-to=&quot;rollback&quot; data-edge-label=&quot;check fails&quot; data-edge-key=&quot;5&quot; data-edge-id=&quot;c7&quot; data-composition-points=&quot;595,480;595,620&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 595 480 L 595 620&quot; class=&quot;a-dashed&quot; data-animate=&quot;edge&quot; style=&quot;--step:5&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead-dashed)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:6&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 595 480 L 595 620&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;verify&quot; data-edge-to=&quot;rollback&quot; data-edge-label=&quot;check fails&quot; data-edge-key=&quot;6&quot; data-edge-id=&quot;c7&quot; data-composition-points=&quot;595,480;595,620&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 595 480 L 595 620&quot; class=&quot;a-dashed&quot; data-animate=&quot;edge&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead-dashed)&quot;/&gt;
+          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 355 820 L 355 480&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
+          &lt;path data-edge-from=&quot;sightline&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;findings&quot; data-edge-key=&quot;6&quot; data-edge-id=&quot;c8&quot; data-composition-points=&quot;355,820;355,480&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 355 820 L 355 480&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
         &lt;/g&gt;
         &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:7&quot;&gt;
-          &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 355 820 L 355 480&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;sightline&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;findings&quot; data-edge-key=&quot;7&quot; data-edge-id=&quot;c8&quot; data-composition-points=&quot;355,820;355,480&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 355 820 L 355 480&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:7&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
-        &lt;/g&gt;
-        &lt;g data-graph-role=&quot;automatic-crossover&quot; style=&quot;--step:8&quot;&gt;
           &lt;path data-graph-role=&quot;automatic-crossover-underlay&quot; d=&quot;M 280 450 L 190 450&quot; fill=&quot;none&quot; stroke=&quot;var(--mask)&quot; stroke-width=&quot;5.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; pointer-events=&quot;none&quot;/&gt;
-          &lt;path data-edge-from=&quot;remediate&quot; data-edge-to=&quot;monitor&quot; data-edge-key=&quot;8&quot; data-edge-id=&quot;c9&quot; data-composition-points=&quot;280,450;190,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 280 450 L 190 450&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:8&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
+          &lt;path data-edge-from=&quot;remediate&quot; data-edge-to=&quot;monitor&quot; data-edge-key=&quot;7&quot; data-edge-id=&quot;c9&quot; data-composition-points=&quot;280,450;190,450&quot; data-composition-crossover=&quot;halo&quot; data-composition-independent=&quot;true&quot; d=&quot;M 280 450 L 190 450&quot; class=&quot;a-default&quot; data-animate=&quot;edge&quot; style=&quot;--step:7&quot; stroke-width=&quot;1.5&quot; marker-end=&quot;url(#arrowhead)&quot;/&gt;
         &lt;/g&gt;
 
         &lt;!-- Components --&gt;
-        &lt;g id=&quot;node-discover&quot; data-node-id=&quot;discover&quot; data-node-label=&quot;1 Discover&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 1 Discover, what the app has, LIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;what the app has&quot; data-node-context=&quot;LIFT AND TWEAK&quot;&gt;
-          &lt;title&gt;1 Discover · what the app has · LIFT AND TWEAK&lt;/title&gt;
+        &lt;g id=&quot;node-discover&quot; data-node-id=&quot;discover&quot; data-node-label=&quot;1 Discover&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 1 Discover, what the app has, LIFT&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;what the app has&quot; data-node-context=&quot;LIFT&quot;&gt;
+          &lt;title&gt;1 Discover · what the app has · LIFT&lt;/title&gt;
           &lt;rect x=&quot;40&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
           &lt;rect x=&quot;40&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:0&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(46 206) scale(0.6875)&quot;&gt;
@@ -5359,88 +5356,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;text data-detail=&quot;context&quot; x=&quot;115&quot; y=&quot;244&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;what the app has&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-lift&quot; data-node-id=&quot;lift&quot; data-node-label=&quot;2 Lift&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 2 Lift, package to move, LIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;package to move&quot; data-node-context=&quot;LIFT AND TWEAK&quot;&gt;
-          &lt;title&gt;2 Lift · package to move · LIFT AND TWEAK&lt;/title&gt;
-          &lt;rect x=&quot;280&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;280&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:1&quot; stroke-width=&quot;1.5&quot;/&gt;
-          &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(286 206) scale(0.6875)&quot;&gt;
+        &lt;g id=&quot;node-lift&quot; data-node-id=&quot;lift&quot; data-node-label=&quot;2 Lift&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 2 Lift, package to move, minimum changes, LIFT&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;package to move, minimum changes&quot; data-node-context=&quot;LIFT&quot;&gt;
+          &lt;title&gt;2 Lift · package to move, minimum changes · LIFT&lt;/title&gt;
+          &lt;rect x=&quot;400&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
+          &lt;rect x=&quot;400&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:1&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(406 206) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;355&quot; y=&quot;228&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;2 Lift&lt;/text&gt;
-        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;244&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;package to move&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;475&quot; y=&quot;228&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;2 Lift&lt;/text&gt;
+        &lt;text data-detail=&quot;context&quot; x=&quot;475&quot; y=&quot;244&quot; class=&quot;t-muted&quot; font-size=&quot;7.3&quot; text-anchor=&quot;middle&quot;&gt;package to move, minimum changes&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-tweak&quot; data-node-id=&quot;tweak&quot; data-node-label=&quot;3 Tweak&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 3 Tweak, minimum changes, LIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;minimum changes&quot; data-node-context=&quot;LIFT AND TWEAK&quot;&gt;
-          &lt;title&gt;3 Tweak · minimum changes · LIFT AND TWEAK&lt;/title&gt;
-          &lt;rect x=&quot;520&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;520&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:2&quot; stroke-width=&quot;1.5&quot;/&gt;
-          &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(526 206) scale(0.6875)&quot;&gt;
-            &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
-          &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;595&quot; y=&quot;228&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;3 Tweak&lt;/text&gt;
-        &lt;text data-detail=&quot;context&quot; x=&quot;595&quot; y=&quot;244&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;minimum changes&lt;/text&gt;
-        &lt;/g&gt;
-
-        &lt;g id=&quot;node-approve&quot; data-node-id=&quot;approve&quot; data-node-label=&quot;4 Approve&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 4 Approve, a person decides, LIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;security&quot; data-node-sublabel=&quot;a person decides&quot; data-node-context=&quot;LIFT AND TWEAK&quot;&gt;
-          &lt;title&gt;4 Approve · a person decides · LIFT AND TWEAK&lt;/title&gt;
+        &lt;g id=&quot;node-approve&quot; data-node-id=&quot;approve&quot; data-node-label=&quot;3 Approve&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 3 Approve, a person decides, LIFT&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;security&quot; data-node-sublabel=&quot;a person decides&quot; data-node-context=&quot;LIFT&quot;&gt;
+          &lt;title&gt;3 Approve · a person decides · LIFT&lt;/title&gt;
           &lt;rect x=&quot;760&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;760&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-security&quot; data-animate=&quot;node&quot; style=&quot;--step:3&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;760&quot; y=&quot;200&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-security&quot; data-animate=&quot;node&quot; style=&quot;--step:2&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;security&quot; class=&quot;semantic-sigil s-security&quot; transform=&quot;translate(766 206) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z&quot;/&gt;
             &lt;path d=&quot;m5.8 8 1.5 1.5 3-3&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;835&quot; y=&quot;228&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;4 Approve&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;835&quot; y=&quot;228&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;3 Approve&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;835&quot; y=&quot;244&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;a person decides&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-shift&quot; data-node-id=&quot;shift&quot; data-node-label=&quot;5 Shift&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 5 Shift, deploy, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;deploy&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;5 Shift · deploy · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-shift&quot; data-node-id=&quot;shift&quot; data-node-label=&quot;4 Shift&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 4 Shift, deploy, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;deploy&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;4 Shift · deploy · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;760&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;760&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:4&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;760&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:3&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(766 426) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;835&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;5 Shift&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;835&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;4 Shift&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;835&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;deploy&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-verify&quot; data-node-id=&quot;verify&quot; data-node-label=&quot;6 Verify&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 6 Verify, works as before, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;works as before&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;6 Verify · works as before · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-verify&quot; data-node-id=&quot;verify&quot; data-node-label=&quot;5 Verify&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 5 Verify, works as before, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;works as before&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;5 Verify · works as before · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;520&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;520&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:5&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;520&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:4&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(526 426) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;595&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;6 Verify&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;595&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;5 Verify&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;595&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;works as before&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;7 Remediate&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 7 Remediate, guided fix, human review, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;guided fix, human review&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;7 Remediate · guided fix, human review · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;6 Remediate&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 6 Remediate, the tweak: guided fix, human review, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;the tweak: guided fix, human review&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;6 Remediate · the tweak: guided fix, human review · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;280&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;280&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;280&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:5&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(286 426) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;355&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;7 Remediate&lt;/text&gt;
-        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;guided fix, human review&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;355&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;6 Remediate&lt;/text&gt;
+        &lt;text data-detail=&quot;context&quot; x=&quot;355&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;6.7&quot; text-anchor=&quot;middle&quot;&gt;the tweak: guided fix, human review&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-monitor&quot; data-node-id=&quot;monitor&quot; data-node-label=&quot;8 Monitor&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 8 Monitor, SRE agent, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;SRE agent&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;8 Monitor · SRE agent · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-monitor&quot; data-node-id=&quot;monitor&quot; data-node-label=&quot;7 Monitor&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 7 Monitor, SRE agent, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;SRE agent&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;7 Monitor · SRE agent · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;40&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;40&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:9&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;40&quot; y=&quot;420&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:8&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(46 426) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;115&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;8 Monitor&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;115&quot; y=&quot;448&quot; class=&quot;t-primary&quot; font-size=&quot;11&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;7 Monitor&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;115&quot; y=&quot;464&quot; class=&quot;t-muted&quot; font-size=&quot;9&quot; text-anchor=&quot;middle&quot;&gt;SRE agent&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-rollback&quot; data-node-id=&quot;rollback&quot; data-node-label=&quot;Rollback&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus Rollback, last working state, SHIFT AND RUN&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;external&quot; data-node-sublabel=&quot;last working state&quot; data-node-context=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;title&gt;Rollback · last working state · SHIFT AND RUN&lt;/title&gt;
+        &lt;g id=&quot;node-rollback&quot; data-node-id=&quot;rollback&quot; data-node-label=&quot;Rollback&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus Rollback, last working state, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;external&quot; data-node-sublabel=&quot;last working state&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;Rollback · last working state · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;520&quot; y=&quot;620&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;520&quot; y=&quot;620&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-external&quot; data-animate=&quot;node&quot; style=&quot;--step:7&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;520&quot; y=&quot;620&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-external&quot; data-animate=&quot;node&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;external&quot; class=&quot;semantic-sigil s-external&quot; transform=&quot;translate(526 626) scale(0.6875)&quot;&gt;
             &lt;rect x=&quot;2.5&quot; y=&quot;5&quot; width=&quot;8.5&quot; height=&quot;8&quot; rx=&quot;1.5&quot;/&gt;
             &lt;path d=&quot;M8 2.5h5.5V8M13.5 2.5 7.5 8.5&quot;/&gt;
@@ -5452,7 +5438,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;g id=&quot;node-sightline&quot; data-node-id=&quot;sightline&quot; data-node-label=&quot;Sightline&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus Sightline, confirmed findings, Architecture component&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;cloud&quot; data-node-sublabel=&quot;confirmed findings&quot; data-node-context=&quot;Architecture component&quot;&gt;
           &lt;title&gt;Sightline · confirmed findings · Architecture component&lt;/title&gt;
           &lt;rect x=&quot;280&quot; y=&quot;820&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;rect x=&quot;280&quot; y=&quot;820&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-cloud&quot; data-animate=&quot;node&quot; style=&quot;--step:7&quot; stroke-width=&quot;1.5&quot;/&gt;
+          &lt;rect x=&quot;280&quot; y=&quot;820&quot; width=&quot;150&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-cloud&quot; data-animate=&quot;node&quot; style=&quot;--step:6&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;cloud&quot; class=&quot;semantic-sigil s-cloud&quot; transform=&quot;translate(286 826) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z&quot;/&gt;
           &lt;/g&gt;
@@ -5462,39 +5448,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
         &lt;!-- Connection labels --&gt;
 
-
-        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;tweak&quot; data-edge-to=&quot;approve&quot; data-edge-label=&quot;tests pass&quot; data-edge-key=&quot;2&quot; data-edge-id=&quot;c3&quot;&gt;
-          &lt;rect x=&quot;686&quot; y=&quot;210&quot; width=&quot;58&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;text x=&quot;715&quot; y=&quot;220&quot; class=&quot;t-edge-emphasis&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;tests pass&lt;/text&gt;
+        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;lift&quot; data-edge-to=&quot;approve&quot; data-edge-label=&quot;tests pass&quot; data-edge-key=&quot;1&quot; data-edge-id=&quot;c2&quot;&gt;
+          &lt;rect x=&quot;626&quot; y=&quot;210&quot; width=&quot;58&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
+          &lt;text x=&quot;655&quot; y=&quot;220&quot; class=&quot;t-edge-emphasis&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;tests pass&lt;/text&gt;
         &lt;/g&gt;
-        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;approve&quot; data-edge-to=&quot;shift&quot; data-edge-label=&quot;approved&quot; data-edge-key=&quot;3&quot; data-edge-id=&quot;c4&quot;&gt;
+        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;approve&quot; data-edge-to=&quot;shift&quot; data-edge-label=&quot;approved&quot; data-edge-key=&quot;2&quot; data-edge-id=&quot;c4&quot;&gt;
           &lt;rect x=&quot;780.5999999999999&quot; y=&quot;333&quot; width=&quot;48.4&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
           &lt;text x=&quot;804.8&quot; y=&quot;343&quot; class=&quot;t-edge-security&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;approved&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;verify&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;all checks pass&quot; data-edge-key=&quot;5&quot; data-edge-id=&quot;c6&quot;&gt;
+        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;verify&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;all checks pass&quot; data-edge-key=&quot;4&quot; data-edge-id=&quot;c6&quot;&gt;
           &lt;rect x=&quot;434&quot; y=&quot;430&quot; width=&quot;82&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
           &lt;text x=&quot;475&quot; y=&quot;440&quot; class=&quot;t-edge-emphasis&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;all checks pass&lt;/text&gt;
         &lt;/g&gt;
-        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;verify&quot; data-edge-to=&quot;rollback&quot; data-edge-label=&quot;check fails&quot; data-edge-key=&quot;6&quot; data-edge-id=&quot;c7&quot;&gt;
+        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;verify&quot; data-edge-to=&quot;rollback&quot; data-edge-label=&quot;check fails&quot; data-edge-key=&quot;5&quot; data-edge-id=&quot;c7&quot;&gt;
           &lt;rect x=&quot;526.2&quot; y=&quot;543&quot; width=&quot;62.8&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
           &lt;text x=&quot;557.6&quot; y=&quot;553&quot; class=&quot;t-edge-dashed&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;check fails&lt;/text&gt;
         &lt;/g&gt;
-        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;sightline&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;findings&quot; data-edge-key=&quot;7&quot; data-edge-id=&quot;c8&quot;&gt;
+        &lt;g data-detail=&quot;context&quot; data-edge-from=&quot;sightline&quot; data-edge-to=&quot;remediate&quot; data-edge-label=&quot;findings&quot; data-edge-key=&quot;6&quot; data-edge-id=&quot;c8&quot;&gt;
           &lt;rect x=&quot;330.8&quot; y=&quot;800&quot; width=&quot;48.4&quot; height=&quot;14&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
           &lt;text x=&quot;355&quot; y=&quot;810&quot; class=&quot;t-edge-default&quot; font-size=&quot;8&quot; text-anchor=&quot;middle&quot;&gt;findings&lt;/text&gt;
         &lt;/g&gt;
 
 
         &lt;!-- Boundary labels (foreground masks keep routes out of titles) --&gt;
-        &lt;g data-graph-role=&quot;structural-frame-label&quot; data-composition-frame-id=&quot;0&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-label=&quot;LIFT AND TWEAK&quot;&gt;
-          &lt;rect data-graph-role=&quot;structural-frame-label-mask&quot; x=&quot;14&quot; y=&quot;180&quot; width=&quot;85.6&quot; height=&quot;16&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;text data-boundary-label=&quot;&quot; x=&quot;18&quot; y=&quot;193&quot; class=&quot;t-cloud&quot; font-size=&quot;9&quot; font-weight=&quot;600&quot;&gt;LIFT AND TWEAK&lt;/text&gt;
+        &lt;g data-graph-role=&quot;structural-frame-label&quot; data-composition-frame-id=&quot;0&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-label=&quot;LIFT&quot;&gt;
+          &lt;rect data-graph-role=&quot;structural-frame-label-mask&quot; x=&quot;14&quot; y=&quot;180&quot; width=&quot;31.599999999999998&quot; height=&quot;16&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
+          &lt;text data-boundary-label=&quot;&quot; x=&quot;18&quot; y=&quot;193&quot; class=&quot;t-cloud&quot; font-size=&quot;9&quot; font-weight=&quot;600&quot;&gt;LIFT&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g data-graph-role=&quot;structural-frame-label&quot; data-composition-frame-id=&quot;1&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-label=&quot;SHIFT AND RUN&quot;&gt;
-          &lt;rect data-graph-role=&quot;structural-frame-label-mask&quot; x=&quot;14&quot; y=&quot;400&quot; width=&quot;80.2&quot; height=&quot;16&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
-          &lt;text data-boundary-label=&quot;&quot; x=&quot;18&quot; y=&quot;413&quot; class=&quot;t-cloud&quot; font-size=&quot;9&quot; font-weight=&quot;600&quot;&gt;SHIFT AND RUN&lt;/text&gt;
+        &lt;g data-graph-role=&quot;structural-frame-label&quot; data-composition-frame-id=&quot;1&quot; data-composition-frame-kind=&quot;region&quot; data-composition-frame-label=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;rect data-graph-role=&quot;structural-frame-label-mask&quot; x=&quot;14&quot; y=&quot;400&quot; width=&quot;91&quot; height=&quot;16&quot; rx=&quot;3&quot; class=&quot;c-mask&quot;/&gt;
+          &lt;text data-boundary-label=&quot;&quot; x=&quot;18&quot; y=&quot;413&quot; class=&quot;t-cloud&quot; font-size=&quot;9&quot; font-weight=&quot;600&quot;&gt;SHIFT AND TWEAK&lt;/text&gt;
         &lt;/g&gt;
 
         &lt;!-- Legend --&gt;
@@ -14902,12 +14887,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p><b>Rule:</b> no stage moves on if its check fails.</p>
 <ol>
   <li><b>Discover:</b> what does the app have?</li>
-  <li><b>Lift:</b> is the app packaged to move?</li>
-  <li><b>Tweak:</b> does it build and pass tests after minimum changes?</li>
+  <li><b>Lift:</b> is the app packaged to move, and does it build and pass tests after only the minimum changes?</li>
   <li><b>Approve:</b> did a person say yes?</li>
   <li><b>Shift:</b> is it deployed?</li>
   <li><b>Verify:</b> does it work the same as before? If not, roll back.</li>
-  <li><b>Remediate:</b> are the confirmed Sightline findings fixed, with human review?</li>
+  <li><b>Remediate (the tweak):</b> are the confirmed Sightline findings fixed, with human review?</li>
   <li><b>Monitor:</b> is the SRE agent watching it?</li>
 </ol>
 
