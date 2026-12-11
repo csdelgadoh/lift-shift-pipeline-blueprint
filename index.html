@@ -24,8 +24,8 @@
 
 <h2>Purpose</h2>
 <p><b>This is the blueprint.</b> It is the shared starting point for the team, and we share everything: the pipeline, the stages and every improvement.</p>
-<p>Move the applications to the new zero trust environment: lift, tweak, shift. Lift and shift with only the minimum changes the app needs to run. The tweak is the Remediate stage.
-The team clones this repo. Each person works on their own app, and we improve the pipeline together with PRs.</p>
+<p>Move the applications to the new zero trust environment: lift, tweak, shift. Lift and shift with only the minimum changes the app needs to run. The Tweak stage is the tweak.
+The team clones this repo. Version 1 is built on one practice app. Each owner then pins a tagged release for their own app and sends improvements as small PRs; Claudio reviews and merges them.</p>
 <p class="note">All stages are here; we build them one at a time. Vulnerabilities come from Sightline, the <a href="https://github.com/bcgov/csbc-remediator-scanner">CSBC Remediator Scanner</a>: it scans each app, confirms the findings and guides the fix with human review. Monitoring uses an SRE agent.</p>
 
 <h2>Diagram</h2>
@@ -6335,14 +6335,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;/g&gt;
 
         &lt;!-- Components --&gt;
-        &lt;g id=&quot;node-discover&quot; data-node-id=&quot;discover&quot; data-node-label=&quot;1 Discover&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 1 Discover, what the app has; define baseline tests, LIFT&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;what the app has; define baseline tests&quot; data-node-context=&quot;LIFT&quot;&gt;
-          &lt;title&gt;1 Discover · what the app has; define baseline tests · LIFT&lt;/title&gt;
+        &lt;g id=&quot;node-discover&quot; data-node-id=&quot;discover&quot; data-node-label=&quot;1 Understand&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 1 Understand, what the app has; define baseline tests, LIFT&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;what the app has; define baseline tests&quot; data-node-context=&quot;LIFT&quot;&gt;
+          &lt;title&gt;1 Understand · what the app has; define baseline tests · LIFT&lt;/title&gt;
           &lt;rect x=&quot;77&quot; y=&quot;78&quot; width=&quot;256&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
           &lt;rect x=&quot;77&quot; y=&quot;78&quot; width=&quot;256&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:0&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(83 84) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;205&quot; y=&quot;106&quot; class=&quot;t-primary&quot; font-size=&quot;14&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;1 Discover&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;205&quot; y=&quot;106&quot; class=&quot;t-primary&quot; font-size=&quot;14&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;1 Understand&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;205&quot; y=&quot;122&quot; class=&quot;t-muted&quot; font-size=&quot;10.5&quot; text-anchor=&quot;middle&quot;&gt;what the app has; define baseline tests&lt;/text&gt;
         &lt;/g&gt;
 
@@ -6391,14 +6391,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         &lt;text data-detail=&quot;context&quot; x=&quot;493.4&quot; y=&quot;458&quot; class=&quot;t-muted&quot; font-size=&quot;10.5&quot; text-anchor=&quot;middle&quot;&gt;baseline tests; fix until pass&lt;/text&gt;
         &lt;/g&gt;
 
-        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;6 Remediate&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 6 Remediate, the tweak: guided fix, human review, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;the tweak: guided fix, human review&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
-          &lt;title&gt;6 Remediate · the tweak: guided fix, human review · SHIFT AND TWEAK&lt;/title&gt;
+        &lt;g id=&quot;node-remediate&quot; data-node-id=&quot;remediate&quot; data-node-label=&quot;6 Tweak&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Focus 6 Tweak, the tweak: guided fix, human review, SHIFT AND TWEAK&quot; aria-pressed=&quot;false&quot; data-node-kind=&quot;backend&quot; data-node-sublabel=&quot;the tweak: guided fix, human review&quot; data-node-context=&quot;SHIFT AND TWEAK&quot;&gt;
+          &lt;title&gt;6 Tweak · the tweak: guided fix, human review · SHIFT AND TWEAK&lt;/title&gt;
           &lt;rect x=&quot;373.4&quot; y=&quot;542&quot; width=&quot;240&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-mask&quot;/&gt;
           &lt;rect x=&quot;373.4&quot; y=&quot;542&quot; width=&quot;240&quot; height=&quot;60&quot; rx=&quot;8&quot; class=&quot;c-backend&quot; data-animate=&quot;node&quot; style=&quot;--step:5&quot; stroke-width=&quot;1.5&quot;/&gt;
           &lt;g aria-hidden=&quot;true&quot; data-semantic-sigil=&quot;backend&quot; class=&quot;semantic-sigil s-backend&quot; transform=&quot;translate(379.4 548) scale(0.6875)&quot;&gt;
             &lt;path d=&quot;M6 3 3 8l3 5M10 3l3 5-3 5&quot;/&gt;
           &lt;/g&gt;
-          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;493.4&quot; y=&quot;570&quot; class=&quot;t-primary&quot; font-size=&quot;14&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;6 Remediate&lt;/text&gt;
+          &lt;text data-node-label=&quot;&quot; data-detail-anchor=&quot;&quot; x=&quot;493.4&quot; y=&quot;570&quot; class=&quot;t-primary&quot; font-size=&quot;14&quot; font-weight=&quot;600&quot; text-anchor=&quot;middle&quot;&gt;6 Tweak&lt;/text&gt;
         &lt;text data-detail=&quot;context&quot; x=&quot;493.4&quot; y=&quot;586&quot; class=&quot;t-muted&quot; font-size=&quot;10.5&quot; text-anchor=&quot;middle&quot;&gt;the tweak: guided fix, human review&lt;/text&gt;
         &lt;/g&gt;
 
@@ -6708,7 +6708,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           &lt;h3&gt;Tests&lt;/h3&gt;
         &lt;/div&gt;
         &lt;ul&gt;
-          &lt;li&gt;Discover defines the baseline tests&lt;/li&gt;
+          &lt;li&gt;Understand defines the baseline tests&lt;/li&gt;
           &lt;li&gt;Verify and Verify (regression) both run them&lt;/li&gt;
         &lt;/ul&gt;
       &lt;/div&gt;
@@ -16703,12 +16703,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2>Stages</h2>
 <p><b>Rule:</b> no stage moves on if its check fails.</p>
 <ol>
-  <li><b>Discover:</b> what does the app have? Also define the baseline tests that Verify will use later.</li>
+  <li><b>Understand:</b> what does the app have? Also define the baseline tests that Verify will use later.</li>
   <li><b>Lift:</b> is the app packaged to move, and does it build and pass tests after only the minimum changes?</li>
-  <li><b>Approve:</b> did a person say yes?</li>
+  <li><b>Approve:</b> did a person say yes? A human gate before Shift, not one of the six pipeline stages.</li>
   <li><b>Shift:</b> is it deployed?</li>
   <li><b>Verify:</b> does it pass the baseline tests, working the same as before? If not, fix the issues and run it again until it passes.</li>
-  <li><b>Remediate (the tweak):</b> are the confirmed Sightline findings fixed, with human review?</li>
+  <li><b>Tweak:</b> are the confirmed Sightline findings fixed, with human review?</li>
   <li><b>Verify (regression):</b> did the remediation break anything? Run the baseline tests again.</li>
   <li><b>Monitor:</b> is the SRE agent watching it?</li>
 </ol>
@@ -16716,7 +16716,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2>How to work</h2>
 <ol>
   <li>Clone the repo.</li>
-  <li>Pick your app.</li>
+  <li>Pin a tagged release of the pipeline and pick your app.</li>
   <li>Run the pipeline: lift, tweak, shift.</li>
   <li>Improve a stage? Open a PR.</li>
 </ol>
