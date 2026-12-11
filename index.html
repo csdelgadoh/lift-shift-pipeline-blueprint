@@ -17,7 +17,7 @@
 <body>
 
 <h1>Lift, Tweak, Shift Pipeline Blueprint</h1>
-<p><b>Owner:</b> Claudio Delgado &middot; <b>Status:</b> draft for review &middot; <b>Date:</b> 2026-12-10</p>
+<p><b>Owner:</b> Claudio Delgado &middot; <b>Status:</b> draft for review &middot; <b>Date:</b> 2026-12-11</p>
 
 <h2>Purpose</h2>
 <p><b>This is the blueprint.</b> It is the shared starting point for the team, and we share everything: the pipeline, the stages and every improvement.</p>
@@ -14886,12 +14886,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2>Stages</h2>
 <p><b>Rule:</b> no stage moves on if its check fails.</p>
 <ol>
-  <li><b>Discover:</b> what does the app have?</li>
+  <li><b>Discover:</b> what does the app have? Also define the baseline tests that Verify will use later.</li>
   <li><b>Lift:</b> is the app packaged to move, and does it build and pass tests after only the minimum changes?</li>
   <li><b>Approve:</b> did a person say yes?</li>
   <li><b>Shift:</b> is it deployed?</li>
-  <li><b>Verify:</b> does it work the same as before? If not, roll back.</li>
+  <li><b>Verify:</b> does it pass the baseline tests, working the same as before? If not, fix the issues and run it again until it passes.</li>
   <li><b>Remediate (the tweak):</b> are the confirmed Sightline findings fixed, with human review?</li>
+  <li><b>Verify (regression):</b> did the remediation break anything? Run the baseline tests again.</li>
   <li><b>Monitor:</b> is the SRE agent watching it?</li>
 </ol>
 
